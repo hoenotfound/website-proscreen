@@ -222,11 +222,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <video muted loop playsinline preload="none" data-src="assets/video-29c9590fec678831.mp4" data-poster="assets/image-9ad3748482c4720a-v1.webp" aria-hidden="true"></video><video class="mv" muted loop playsinline preload="none" data-src="assets/video-14c24db23650ef56.mp4" data-poster="assets/image-42011668946a2c60.jpg" aria-hidden="true"></video>
   <div class="cover-poster" aria-hidden="true"></div>
   <button class="cover-play-fallback" id="cover-play-fallback" type="button" aria-label="Play cover video" hidden>▶</button>
-  <a class="sh" id="hero-scroll" href="#about" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+  <a class="sh" id="hero-scroll" href="#about" aria-label="Scroll down"><span>Scroll</span><i aria-hidden="true"></i></a>
   <div class="wrap">
-    <h1>Cabinets, aluminium and glass, <em>made for the way you live.</em></h1>
+    <h1><span class="hero-headline-main">Cabinets, aluminium and glass,</span> <em>made for the way you live.</em></h1>
     <p class="l">Direct factory. Custom-made for your home.</p>
-    <div class="cta"><a class="btn" href="#contact">Get your quote today</a></div>
+    <div class="cta"><a class="btn" href="#contact">Get your quote today <span class="hero-cta-arrow" aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
@@ -1056,6 +1056,44 @@ header.header-ready.s{background:rgba(18,24,17,.96);backdrop-filter:blur(10px)}
   .hero{padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
   .hero h1{font-size:clamp(1.8rem,7.4vw,2.5rem);margin-bottom:12px}
   .hero p.l{margin-bottom:16px}
+}
+</style>
+<style>
+/* Lightweight hero reveal. Text remains in normal reading order and wraps naturally on mobile. */
+.hero .wrap>h1{animation:none}
+.hero h1 .hero-headline-main,.hero h1 em{position:relative}
+.hero h1 .hero-headline-main{animation:prohome-hero-headline .7s cubic-bezier(.22,.65,.3,1) 0s both}
+.hero h1 em{animation:prohome-hero-headline .75s cubic-bezier(.22,.65,.3,1) .2s both}
+.hero .wrap>p.l{animation:prohome-hero-rise .6s ease-out .45s both}
+.hero .wrap>.cta{animation:prohome-hero-rise .6s ease-out .65s both}
+@keyframes prohome-hero-headline{from{opacity:0;top:12px}to{opacity:1;top:0}}
+@keyframes prohome-hero-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* Gentle CTA feedback, without a constant pulse or glow. */
+.hero .cta .btn{gap:10px;transition:transform .25s ease,box-shadow .25s ease}
+.hero-cta-arrow{display:inline-block;font-size:1.05em;line-height:1;transition:transform .25s ease}
+@media(hover:hover) and (pointer:fine){
+  .hero .cta .btn:hover{transform:translateY(-3px)}
+  .hero .cta .btn:hover .hero-cta-arrow{transform:translateX(4px)}
+}
+.hero .cta .btn:focus-visible .hero-cta-arrow{transform:translateX(4px)}
+/* A restrained gold travelling line instead of the original bouncing arrow. */
+.hero .sh{gap:7px}
+.hero .sh i{position:relative;display:block;width:1px;height:28px;overflow:hidden;background:rgba(255,255,255,.38);border:0;transform:none;animation:none}
+.hero .sh i::after{content:"";position:absolute;left:0;top:0;width:1px;height:15px;background:var(--hero-gold);animation:prohome-hero-scroll 1.8s ease-in-out infinite}
+@keyframes prohome-hero-scroll{0%{transform:translateY(-15px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(28px);opacity:0}}
+/* Fade the poster away only when actual video playback has begun.
+   On pause or blocked autoplay, restore the poster immediately. */
+.hero .cover-poster{transition:none}
+.hero.cover-playing .cover-poster{transition:opacity .45s ease-out}
+@media(max-width:860px) and (max-height:610px){
+  .hero .sh i{height:20px}
+  @keyframes prohome-hero-scroll{0%{transform:translateY(-15px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .hero-headline-main,.hero h1 em,.hero .wrap>p.l,.hero .wrap>.cta{animation:none!important;opacity:1;top:0;transform:none}
+  .hero .cta .btn,.hero-cta-arrow,.hero .cover-poster,.hero.cover-playing .cover-poster{transition:none!important}
+  .hero .cta .btn:hover,.hero .cta .btn:hover .hero-cta-arrow,.hero .cta .btn:focus-visible .hero-cta-arrow{transform:none}
+  .hero .sh i::after{animation:none;top:6px;opacity:1}
 }
 </style>
 </body>
