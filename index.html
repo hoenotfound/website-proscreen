@@ -109,6 +109,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <main id="top">
 <section class="hero">
   <video autoplay muted loop playsinline preload="auto" poster="assets/image-9ad3748482c4720a.jpg" aria-hidden="true"><!-- Hero video: ProHome project footage --><source src="assets/video-29c9590fec678831.mp4" type="video/mp4"></video><video class="mv" autoplay muted loop playsinline preload="auto" poster="assets/image-42011668946a2c60.jpg" aria-hidden="true"><source src="assets/video-14c24db23650ef56.mp4" type="video/mp4"></video>
+  <div class="cover-poster" aria-hidden="true"></div>
   <button class="cover-play-fallback" id="cover-play-fallback" type="button" aria-label="Play cover video" hidden>▶</button>
   <a class="sh" id="hero-scroll" href="#about" aria-label="Scroll down"><span>Scroll</span><i></i></a>
   <div class="wrap">
@@ -383,12 +384,17 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
   const coverButton=document.getElementById('cover-play-fallback');
   const mobile=matchMedia('(max-width:860px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const all=[heroDesktop,heroMobile,...projects],covers=[heroDesktop,heroMobile];
-  const pending=new WeakSet(),systemPause=new WeakSet();
+  const pending=new WeakSet(),systemPause=new WeakSet(),blockedCovers=new WeakSet();
   const attempted=new Set(),manualPaused=new Set(),manualProject=new Set();
   let coverActive=null,groupActive=false,manualCover=null,raf=0;
   const canAuto=()=>!reduced.matches&&!(navigator.connection&&navigator.connection.saveData);
   const selectedCover=()=>mobile.matches?heroMobile:heroDesktop;
   const showCoverButton=show=>{if(coverButton)coverButton.hidden=!show};
+  const hideCoverFrame=()=>heroSection.classList.remove("cover-playing");
+  function coverBlocked(v){
+    blockedCovers.add(v);setAuto(v,false);v.classList.add("cover-blocked");
+    if(v===coverActive){hideCoverFrame();showCoverButton(!reduced.matches)}
+  }
   function visibleHeight(el){
     const r=el.getBoundingClientRect(),h=window.innerHeight||document.documentElement.clientHeight;
     return Math.max(0,Math.min(h,r.bottom)-Math.max(0,r.top));
@@ -407,9 +413,10 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
   }
   function pause(v){if(!v.paused){systemPause.add(v);v.pause()}}
   function tryPlay(v,force=false){
-    if(!v.paused||pending.has(v)||(!force&&(attempted.has(v)||!canAuto())))return;
+    if(!v.paused||pending.has(v)||(!force&&(attempted.has(v)||!canAuto()||blockedCovers.has(v))))return;
+    if(covers.includes(v)){blockedCovers.delete(v);v.classList.remove('cover-blocked')}
     attempted.add(v);pending.add(v);v.defaultMuted=true;v.muted=true;v.playsInline=true;
-    const fail=()=>{pending.delete(v);if(covers.includes(v)&&v===coverActive&&!reduced.matches)showCoverButton(true)};
+    const fail=()=>{pending.delete(v);if(covers.includes(v)&&v===coverActive)coverBlocked(v)};
     try{const p=v.play();if(p&&typeof p.catch==='function')p.catch(fail)}catch(e){fail()}
   }
   function update(){
@@ -418,6 +425,7 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
     const newCover=visible&&coverVisible()?selectedCover():null;
     const newGroup=visible&&!newCover&&sectionVisible();
     if(newCover!==coverActive){
+      hideCoverFrame();
       if(coverActive)attempted.delete(coverActive);
       if(manualCover!==newCover)manualCover=null;
       coverActive=newCover;
@@ -430,10 +438,15 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
     }
     for(const v of covers){
       const active=v===coverActive;
-      setAuto(v,active&&canAuto());
+      setAuto(v,active&&canAuto()&&!blockedCovers.has(v));
       if(!active){pause(v);continue}
-      if(!canAuto()&&manualCover!==v){pause(v);showCoverButton(!reduced.matches);continue}
-      if(v.paused)tryPlay(v);else showCoverButton(false);
+      if(!canAuto()&&manualCover!==v){pause(v);hideCoverFrame();showCoverButton(!reduced.matches);continue}
+      if(blockedCovers.has(v)){showCoverButton(!reduced.matches);continue}
+      if(v.paused)tryPlay(v);else{
+        showCoverButton(false);
+        // Handle a native autoplay that began before listeners were registered.
+        if(v.readyState>=3&&v.currentTime>0)heroSection.classList.add('cover-playing');
+      }
     }
     if(!coverActive)showCoverButton(false);
     for(const v of projects){
@@ -449,7 +462,6 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
       const automatic=pending.has(v);pending.delete(v);
       if(covers.includes(v)){
         if(v!==coverActive||(!canAuto()&&manualCover!==v)){pause(v);return}
-        showCoverButton(false);
         return;
       }
       // Native autoplay starts the five videos together; do not pause siblings.
@@ -463,7 +475,7 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
     });
     v.addEventListener('pause',()=>{
       if(systemPause.has(v)){systemPause.delete(v);return}
-      if(covers.includes(v)){if(v===coverActive&&!reduced.matches)showCoverButton(true);return}
+      if(covers.includes(v)){if(v===coverActive){hideCoverFrame();showCoverButton(!reduced.matches)}return}
       // A browser may pause a horizontally off-screen video; only treat a
       // pause as manual when the user has interacted with that card.
       if(groupActive&&v.dataset.userInteraction==='true'){
@@ -475,6 +487,14 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
       if(eligible&&v.paused&&!pending.has(v)&&canAuto()){attempted.delete(v);tryPlay(v)}
     });
   }
+  covers.forEach(v=>{
+    v.addEventListener('playing',()=>{
+      if(v!==coverActive||v.paused||(!canAuto()&&manualCover!==v))return;
+      blockedCovers.delete(v);v.classList.remove('cover-blocked');
+      heroSection.classList.add('cover-playing');showCoverButton(false);
+    });
+    v.addEventListener('error',()=>{if(v===coverActive)coverBlocked(v)});
+  });
   projects.forEach(v=>{
     v.addEventListener('pointerdown',()=>{v.dataset.userInteraction='true'},{passive:true});
     v.addEventListener('keydown',()=>{v.dataset.userInteraction='true'});
@@ -485,7 +505,7 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
     const v=selectedCover();coverActive=v;manualCover=v;attempted.delete(v);pending.delete(v);tryPlay(v,true);
   });
   document.addEventListener('pointerdown',()=>{
-    if(coverActive&&coverActive.paused&&canAuto()&&!pending.has(coverActive)){attempted.delete(coverActive);tryPlay(coverActive)}
+    if(coverActive&&coverActive.paused&&canAuto()&&!pending.has(coverActive)&&!blockedCovers.has(coverActive)){attempted.delete(coverActive);tryPlay(coverActive)}
     if(groupActive&&canAuto())projects.forEach(v=>{if(v.paused&&!manualPaused.has(v)&&!pending.has(v)){attempted.delete(v);tryPlay(v)}});
   },{passive:true});
   window.addEventListener('scroll',schedule,{passive:true});
@@ -494,7 +514,7 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
   window.addEventListener('pageshow',schedule);
   function suspend(){
     all.forEach(v=>{setAuto(v,false);pause(v);attempted.delete(v)});
-    coverActive=null;groupActive=false;manualCover=null;manualPaused.clear();manualProject.clear();showCoverButton(false)
+    coverActive=null;groupActive=false;manualCover=null;manualPaused.clear();manualProject.clear();hideCoverFrame();showCoverButton(false)
   }
   window.addEventListener('pagehide',suspend);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')suspend();else schedule()});
@@ -834,6 +854,16 @@ header.header-ready.s{background:rgba(18,24,17,.96);backdrop-filter:blur(10px)}
     animation:prohome-about-copy 440ms ease-out 980ms backwards
   }
 }
+</style>
+
+<style>
+/* The responsive poster covers the video until playback actually starts.
+   Never expose Safari's native start overlay when autoplay has been denied. */
+.hero .cover-poster{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(assets/image-9ad3748482c4720a.jpg) 70% center/cover no-repeat;opacity:1}
+.hero.cover-playing .cover-poster{opacity:0}
+.hero>video.cover-blocked{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+@media(max-width:860px){.hero .cover-poster{background-image:url(assets/image-42011668946a2c60.jpg);background-position:center}}
+@media(prefers-reduced-motion:reduce){.hero.cover-playing .cover-poster{opacity:1}}
 </style>
 </body>
 </html>
