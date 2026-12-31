@@ -284,14 +284,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 
 
-<section id="reviews" hidden>
-  <div class="wrap">
-    <div class="rh"><div><span class="eye">Testimonials</span><h2>What our clients <em>say.</em></h2></div><div class="ra"><button type="button" id="rp" aria-label="Previous reviews">←</button><button type="button" id="rn" aria-label="Next reviews">→</button></div></div>
-    <div class="rs" id="rs" tabindex="0" aria-label="Client reviews">
-      <figure class="rc g"><div class="gh"><span class="av" style="background:#1a73e8" aria-hidden="true">C</span><div class="gn"><b>Client name</b><span>Review date</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Replace this with a real review from one of your clients.</blockquote></figure><figure class="rc g"><div class="gh"><span class="av" style="background:#e8710a" aria-hidden="true">C</span><div class="gn"><b>Client name</b><span>Review date</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Replace this with a real review from one of your clients.</blockquote></figure><figure class="rc g"><div class="gh"><span class="av" style="background:#188038" aria-hidden="true">C</span><div class="gn"><b>Client name</b><span>Review date</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Replace this with a real review from one of your clients.</blockquote></figure><figure class="rc g"><div class="gh"><span class="av" style="background:#a142f4" aria-hidden="true">C</span><div class="gn"><b>Client name</b><span>Review date</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Replace this with a real review from one of your clients.</blockquote></figure>
-    </div>
-  </div>
-</section>
+
 
 <section id="process" style="background:var(--card)">
   <div class="wrap">
@@ -301,6 +294,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <div class="rv"><b>02</b><h3>Design</h3><p>You receive a plan and design to approve.</p></div>
       <div class="rv"><b>03</b><h3>Build and install</h3><p>We make it in our factory and install it at your home.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="rh rv"><div><span class="eye">Customer reviews</span><h2 id="reviews-title">What our clients <em>say.</em></h2></div><div class="ra" aria-label="Review carousel controls"><button type="button" id="rp" aria-label="Previous reviews" aria-controls="rs" disabled>←</button><button type="button" id="rn" aria-label="Next reviews" aria-controls="rs">→</button></div></div>
+    <div class="review-rating rv"><strong>5.0</strong><span class="st" role="img" aria-label="5 out of 5 stars">★★★★★</span><span>28 Google reviews</span></div>
+    <div class="rs rv" id="rs" tabindex="0" role="region" aria-label="Selected customer review summaries">
+      <article class="rc review-card" aria-label="Edwin Yap’s review summary"><div class="review-person"><span class="review-avatar" aria-hidden="true">E</span><div><strong>Edwin Yap</strong><span>Aluminium sliding doors</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><p>Happy with the sliding door installation and praised Joan for answering questions patiently and quickly arranging follow-up on minor defects.</p><span class="review-source">Google review summary</span></article>
+      <article class="rc review-card" aria-label="Karen Young’s review summary"><div class="review-person"><span class="review-avatar" aria-hidden="true">K</span><div><strong>Karen Young</strong><span>Windows &amp; cabinetry</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><p>Praised the sliding glass windows, cabinet installation and after-sales service. Recommended the company to family and friends.</p><span class="review-source">Google review summary</span></article>
+      <article class="rc review-card" aria-label="Miko Cheah’s review summary"><div class="review-person"><span class="review-avatar" aria-hidden="true">M</span><div><strong>Miko Cheah</strong><span>Bathroom doors</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><p>Compared several suppliers before choosing Proscreen. Highlighted the reasonable price, material quality, clear explanations and follow-up.</p><span class="review-source">Google review summary</span></article>
+      <article class="rc review-card" aria-label="Jimmy Lim’s review summary"><div class="review-person"><span class="review-avatar" aria-hidden="true">J</span><div><strong>Jimmy Lim</strong><span>Glass &amp; frame selection</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><p>Found Proscreen through Instagram. Appreciated Thomas’s on-site measurements and advice on choosing a glass pattern and frame.</p><span class="review-source">Google review summary</span></article>
+      <article class="rc review-card" aria-label="Loshimeow’s review summary"><div class="review-person"><span class="review-avatar" aria-hidden="true">L</span><div><strong>Loshimeow</strong><span>Kitchen folding doors</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><p>Commended Joan’s professional guidance on selecting suitable glass for a kitchen folding door and found the price reasonable.</p><span class="review-source">Google review summary</span></article>
+      <article class="rc review-card" aria-label="Aden Lim’s review summary"><div class="review-person"><span class="review-avatar" aria-hidden="true">A</span><div><strong>Aden Lim</strong><span>After-sales support</span></div></div><div class="st" role="img" aria-label="5 out of 5 stars">★★★★★</div><p>Appreciated the company’s willingness to help with rectification even a year after the original work.</p><span class="review-source">Google review summary</span></article>
+    </div>
+    <div class="review-footer rv"><p>Selected review summaries. Google rating checked 31 December 2026.</p><a class="btn" href="https://www.google.com/maps/place/Proscreen+Concept+Sdn+Bhd/@3.1518485,101.6004592,17z/data=!4m8!3m7!1s0x31cc4f006d1038ff:0x8c76e2d3cb7fa056!8m2!3d3.1518485!4d101.6004592!9m1!1b1!16s%2Fg%2F11vxlrm2lc?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">View all reviews on Google ↗</a></div>
   </div>
 </section>
 
@@ -550,7 +559,10 @@ body:has(.pc-detail:target) #products{position:relative;z-index:65;overflow:visi
   const review=document.getElementById('reviews'),track=document.getElementById('rs');
   if(!review||!track||review.hidden)return;const prev=document.getElementById('rp'),next=document.getElementById('rn');
   if(!prev||!next)return;const scroll=n=>{const c=track.querySelector('.rc');if(c)track.scrollBy({left:n*(c.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-  prev.addEventListener('click',()=>scroll(-1));next.addEventListener('click',()=>scroll(1));review.classList.add('review-ready');
+  const sync=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2};
+  prev.addEventListener('click',()=>scroll(-1));next.addEventListener('click',()=>scroll(1));
+  track.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync,{passive:true});
+  review.classList.add('review-ready');sync();
 })();
 (function(){
   let previous=null;
@@ -864,6 +876,27 @@ header.header-ready.s{background:rgba(18,24,17,.96);backdrop-filter:blur(10px)}
 .hero>video.cover-blocked{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 @media(max-width:860px){.hero .cover-poster{background-image:url(assets/image-42011668946a2c60.jpg);background-position:center}}
 @media(prefers-reduced-motion:reduce){.hero.cover-playing .cover-poster{opacity:1}}
+</style>
+
+<style>
+#reviews .rh{align-items:center}
+#reviews .review-rating{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--mut)}
+#reviews .review-rating strong{font-size:1.5rem;color:var(--ink);line-height:1}
+#reviews .st{color:var(--readable-gold);letter-spacing:.09em;font-size:1.1rem}
+#reviews .rs{margin-top:26px;align-items:stretch}
+#reviews .review-card{flex:0 0 calc((100% - 40px)/3);min-width:0;padding:26px;gap:16px;justify-content:flex-start;border-radius:14px;box-shadow:none}
+#reviews .review-person{display:flex;align-items:center;gap:12px}
+#reviews .review-person>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+#reviews .review-person strong{font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+#reviews .review-person>div>span,#reviews .review-source{font-size:.8rem;color:var(--mut)}
+#reviews .review-avatar{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#e6b53a22;color:var(--readable-gold);font-weight:600}
+#reviews .review-card p{margin:0;line-height:1.65;color:var(--ink)}
+#reviews .review-source{margin-top:auto}
+#reviews .ra button:disabled{opacity:.4;cursor:default;background:var(--card);border-color:var(--line)}
+#reviews .review-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:14px}
+#reviews .review-footer p{font-size:.8rem;color:var(--mut);margin:0}
+@media(max-width:1000px){#reviews .review-card{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:600px){#reviews .review-card{flex-basis:86%;padding:22px}#reviews .rs{margin-top:20px}#reviews .ra button{width:42px;height:42px}#reviews .review-footer{align-items:flex-start}}
 </style>
 </body>
 </html>
